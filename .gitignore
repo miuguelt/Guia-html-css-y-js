@@ -1,0 +1,20 @@
+# IDE and Tooling
+.agents/
+.gemini/
+.playwright-mcp/
+opencode.json
+brain/
+
+# Local Environment / Secrets
+.env
+.env.local
+
+# Node / Dependencies (General)
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# OS Files
+.DS_Store
+Thumbs.db

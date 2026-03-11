@@ -1,0 +1,13 @@
+
+FROM nginx:alpine
+
+# Copiar configuración personalizada de Nginx
+COPY nginx.conf /etc/nginx/conf.d/default.conf
+
+# Copiar los archivos del proyecto al directorio de Nginx
+COPY . /usr/share/nginx/html
+
+# Exponer el puerto 80
+EXPOSE 80
+
+CMD ["nginx", "-g", "daemon off;"]

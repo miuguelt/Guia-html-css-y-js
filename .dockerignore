@@ -1,0 +1,15 @@
+.git
+.gitignore
+.agents
+.gemini
+.playwright-mcp
+brain
+opencode.json
+Dockerfile
+docker-compose.yml
+node_modules
+npm-debug.log
+README.md
+implementation_plan.md
+walkthrough.md
+task.md

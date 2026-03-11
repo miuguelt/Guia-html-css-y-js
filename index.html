@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guía Interactiva: HTML, CSS, JS y Jinja</title>
+    <meta name="description"
+        content="Guía interactiva completa de HTML, CSS, JavaScript y Jinja. Aprende desde cero hasta nivel avanzado con ejercicios, quizzes y proyectos integradores.">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fira+Code:wght@400;500&display=swap"
+        rel="stylesheet" media="print" onload="this.media='all'">
+    <noscript>
+        <link
+            href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fira+Code:wght@400;500&display=swap"
+            rel="stylesheet">
+    </noscript>
+    <!-- Estilos -->
+    <link rel="stylesheet" href="css/glasslearn_tokens.css?v=9.0">
+    <link rel="stylesheet" href="css/style.css?v=9.0">
+</head>
+
+<!-- Splash Screen de Carga Premium -->
+<div id="initialSplash" class="initial-splash">
+    <div class="splash-spinner"></div>
+    <h2 class="splash-title">Antigravity <span class="splash-accent">Guide</span></h2>
+    <p class="splash-text">Sincronizando conocimiento maestro...</p>
+</div>
+
+
+<div class="app-container">
+    <!-- Navegación Lateral -->
+    <nav class="sidebar glass-panel">
+        <div class="sidebar-header">
+            <h2><span>Dev</span>Guide</h2>
+            <div class="progress-container">
+                <div class="progress-label">
+                    <span>Progreso</span>
+                    <span id="progressLabelText"><strong>0</strong> / 0 lecciones</span>
+                </div>
+                <div class="progress-bar-track">
+                    <div class="progress-bar-fill" id="progressBarFill"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="search-container">
+            <input type="text" id="searchInput" class="search-input" placeholder="Buscar módulo o tema..."
+                autocomplete="off">
+        </div>
+
+        <ul class="nav-menu" id="navMenu">
+            <!-- Los items del menú se inyectan con JS -->
+        </ul>
+    </nav>
+
+    <!-- Contenido Principal -->
+    <main class="main-content">
+        <header class="topbar glass-panel">
+            <button id="mobileMenuBtn" class="menu-btn">☰</button>
+            <h1 id="pageTitle">Cargando...</h1>
+            <div class="topbar-actions">
+                <span id="syncStatus" class="sync-status synced" title="Memoria sincronizada con Drive">☁️</span>
+                <span id="topbarBadge" class="topbar-badge beginner">Básico</span>
+            </div>
+        </header>
+
+        <div class="content-area glass-panel" id="contentArea">
+            <!-- El contenido de la guía se inyecta con JS -->
+        </div>
+    </main>
+</div>
+
+<!-- Lógica de la aplicación -->
+<script src="js/cas_engine.js?v=9.0"></script>
+<script src="js/content.js?v=9.0" defer></script>
+<script src="js/main.js?v=9.0" defer></script>
+</body>
+
+</html>
