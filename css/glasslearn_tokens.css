@@ -1,16 +1,16 @@
 :root {
     /* GlassLearn Base Tokens (The DNA) - Transparencia Aumentada */
-    --gl-bg: rgba(255, 255, 255, 0.03);
-    /* Más transparente */
-    --gl-blur: 12px;
-    /* Blur ligeramente más suave */
+    --gl-bg: rgba(255, 255, 255, 0.05);
+    /* Más elegante */
+    --gl-blur: 16px;
+    /* Blur estándar GlassLearn */
     --gl-border: 1px solid rgba(255, 255, 255, 0.1);
-    --gl-shadow: 0 4px 24px -1px rgba(0, 0, 0, 0.2);
+    --gl-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
     --gl-inner-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.05);
     --gl-top-reflection: linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0) 50%);
-    --gl-radius: 16px;
+    --gl-radius: 20px;
     --gl-accent: #6d5dfc;
-    --gl-text: rgba(255, 255, 255, 0.85);
+    --gl-text: rgba(255, 255, 255, 0.9);
 
     /* Spotlight Dynamic Vars */
     --mouse-x: 50%;

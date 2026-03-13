@@ -7,21 +7,22 @@
     <title>Guía Interactiva: HTML, CSS, JS y Jinja</title>
     <meta name="description"
         content="Guía interactiva completa de HTML, CSS, JavaScript y Jinja. Aprende desde cero hasta nivel avanzado con ejercicios, quizzes y proyectos integradores.">
+    <link rel="icon" href="data:image/x-icon;base64,AAABAAEAAQEAAAEAIAAwAAAAFgAAACgAAAABAAAAAgAAAAEAIAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAnAAAAAA==">
 
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fira+Code:wght@400;500&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@400;500;600;700&family=Fira+Code:wght@400;500&display=swap"
         rel="stylesheet" media="print" onload="this.media='all'">
     <noscript>
         <link
-            href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fira+Code:wght@400;500&display=swap"
+            href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@400;500;600;700&family=Fira+Code:wght@400;500&display=swap"
             rel="stylesheet">
     </noscript>
     <!-- Estilos -->
-    <link rel="stylesheet" href="css/glasslearn_tokens.css?v=9.0">
-    <link rel="stylesheet" href="css/style.css?v=9.0">
+    <link rel="stylesheet" href="css/glasslearn_tokens.css?v=12.0">
+    <link rel="stylesheet" href="css/style.css?v=12.0">
 </head>
 
 <!-- Splash Screen de Carga Premium -->
@@ -33,38 +34,65 @@
 
 
 <div class="app-container">
-    <!-- Navegación Lateral -->
-    <nav class="sidebar glass-panel">
+    <!-- Navegación Lateral (Sidebar) -->
+    <aside class="sidebar-elite glass-card">
         <div class="sidebar-header">
-            <h2><span>Dev</span>Guide</h2>
-            <div class="progress-container">
-                <div class="progress-label">
-                    <span>Progreso</span>
-                    <span id="progressLabelText"><strong>0</strong> / 0 lecciones</span>
+            <div class="user-info">
+                <span>Antigravity Master</span>
+                <div class="xp-badge">
+                    <span id="xp-count">0 pts</span>
                 </div>
-                <div class="progress-bar-track">
-                    <div class="progress-bar-fill" id="progressBarFill"></div>
+                <div class="xp-bar-container">
+                    <div id="level-progress" class="xp-bar"></div>
                 </div>
             </div>
         </div>
-
-        <div class="search-container">
-            <input type="text" id="searchInput" class="search-input" placeholder="Buscar módulo o tema..."
-                autocomplete="off">
+        <nav class="nav-menu" id="nav-menu">
+            <!-- El contenido del menú se generará dinámicamente desde main.js -->
+        </nav>
+        <div class="accent-controller glass-panel">
+            <span class="accent-label">Acento del Tema</span>
+            <div class="accent-options">
+                <button class="accent-dot accent-purple active" data-color="#6d5dfc" aria-label="Purple accent color"
+                    title="Purple accent color" aria-pressed="true"></button>
+                <button class="accent-dot accent-red" data-color="#e11d48" aria-label="Red accent color"
+                    title="Red accent color" aria-pressed="false"></button>
+                <button class="accent-dot accent-green" data-color="#10b981" aria-label="Green accent color"
+                    title="Green accent color" aria-pressed="false"></button>
+                <button class="accent-dot accent-orange" data-color="#f59e0b" aria-label="Orange accent color"
+                    title="Orange accent color" aria-pressed="false"></button>
+            </div>
         </div>
-
-        <ul class="nav-menu" id="navMenu">
-            <!-- Los items del menú se inyectan con JS -->
-        </ul>
-    </nav>
+    </aside>
 
     <!-- Contenido Principal -->
     <main class="main-content">
-        <header class="topbar glass-panel">
-            <button id="mobileMenuBtn" class="menu-btn">☰</button>
+        <header class="topbar">
+            <div class="topbar-left">
+                <button id="mobileMenuBtn" class="menu-btn">☰</button>
+                <nav id="breadcrumb" class="breadcrumb-glass"></nav>
+            </div>
             <h1 id="pageTitle">Cargando...</h1>
             <div class="topbar-actions">
+                <button id="search-trigger" class="glass-icon-btn" title="Buscar (Ctrl+K)">
+                    <i class="fas fa-search"></i>
+                </button>
                 <span id="syncStatus" class="sync-status synced" title="Memoria sincronizada con Drive">☁️</span>
+                <div class="stability-hud" title="Estabilidad del Sistema (Vidas)">
+                    <span class="hud-stability-label">SYSTEM STABILITY</span>
+                    <div class="hud-stability-bar">
+                        <div id="stability-fill" class="stability-fill"></div>
+                    </div>
+                    <span id="stability-percent" class="hud-stability-value">100%</span>
+                </div>
+                <div id="scoreHUD" class="score-hud" title="Mis puntos acumulados" onclick="window.ScoringEngine && window.ScoringEngine.showLevelModal()">
+                    <span class="hud-points-icon">⚡</span>
+                    <span class="hud-points-value">0</span>
+                    <span class="hud-points-label">pts</span>
+                    <span class="hud-level-sep">·</span>
+                    <span class="hud-level-emoji">🌱</span>
+                    <span class="hud-level-name">Explorador</span>
+                </div>
                 <span id="topbarBadge" class="topbar-badge beginner">Básico</span>
             </div>
         </header>
@@ -75,10 +103,15 @@
     </main>
 </div>
 
+<!-- Botón Volver al Inicio -->
+<button id="backToTop" class="back-to-top glass-card" title="Volver al inicio">
+    <i class="fas fa-arrow-up"></i>
+</button>
+
 <!-- Lógica de la aplicación -->
-<script src="js/cas_engine.js?v=9.0"></script>
-<script src="js/content.js?v=9.0" defer></script>
-<script src="js/main.js?v=9.0" defer></script>
+<script src="js/cas_engine.js?v=12.0"></script>
+<script src="js/scoring.js?v=12.0"></script>
+<script type="module" src="js/main.js?v=12.0"></script>
 </body>
 
 </html>

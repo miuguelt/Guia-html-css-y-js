@@ -1,0 +1,12 @@
+{
+  "metrics": {
+    "RD": 98,
+    "NPU": 15,
+    "GPU": 40,
+    "API": 5,
+    "TokenSaving": 65
+  },
+  "lastUpdate": "2026-03-12T17:28:28.542Z",
+  "protocol": "v3.7",
+  "status": "ONLINE"
+}
